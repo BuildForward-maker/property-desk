@@ -4146,7 +4146,7 @@ footer{padding:10px 0 0;border-top:1px solid var(--line);margin-top:18px}
 
 <!-- ===== SETUP ===== -->
 <section class="panel" id="p-setup" data-sec="settings">
-  <p class="lede">Fifteen minutes, no coding, no credit card. At the end you get a link you and your partner both open, where every note, status and photo is shared and updates live.</p>
+  <p class="lede">Fifteen minutes, no coding, no credit card. At the end you both sign in with your own email and see the same tracking, notes, scores and legal checklist, updating live.</p>
 
   <div class="banner"><strong>Right now this dashboard is in local mode.</strong> Everything you type stays on the device you typed it on and does not survive being emailed to someone else. The steps below connect it to a free database so it becomes genuinely shared.</div>
 
@@ -4168,8 +4168,8 @@ footer{padding:10px 0 0;border-top:1px solid var(--line);margin-top:18px}
     </div></div>
 
     <div class="step"><div class="num">2</div><div>
-      <h3>Create the tables and the photo bucket</h3>
-      <p style="font-size:14px">In the left sidebar open <strong>SQL Editor</strong>, click New query, paste the whole block below, and press Run. It creates five small tables, a public bucket for photos, and turns on live sync. You should see "Success. No rows returned."</p>
+      <h3>Create the tables</h3>
+      <p style="font-size:14px">In the left sidebar open <strong>SQL Editor</strong>, click New query, paste the whole block below, and press Run. It creates five small tables, a bucket, and turns on live sync. You should see "Success. No rows returned." <strong><code>desk_photos</code> and the bucket are unused</strong>: nothing in the app reads or writes them, so do not debug them.</p>
       <pre class="sql" id="sqlBlock">-- Property Desk: run this whole block once in Supabase → SQL Editor → New query → Run
 
 create table if not exists desk_tracking (
@@ -4329,10 +4329,10 @@ alter publication supabase_realtime add table desk_prefs;</pre>
       <tr><th>Symptom</th><th>Almost always</th></tr>
       <tr><td>Badge stays amber, "local mode"</td><td>The URL or key is wrong, or the link lost its <code>#</code> portion. Some chat apps strip everything after the hash, send the link in a way that keeps it intact, or paste the values into the form directly.</td></tr>
       <tr><td>Badge is red, "connection failed"</td><td>The SQL in step 2 was not run, or was run against a different project than the URL you pasted.</td></tr>
-      <tr><td>Notes save but photos fail</td><td>The storage bucket or its policies did not get created. Re-run the storage section of the SQL, and check Storage in the sidebar shows a <code>desk-photos</code> bucket marked public.</td></tr>
-      <tr><td>Partner sees an empty dashboard</td><td>Different workspace code. Compare the end of both links.</td></tr>
+      <tr><td>Partner sees an empty dashboard</td><td>They are not a member of it. Add them under Settings → Share with someone. A workspace code on its own grants nobody anything.</td></tr>
+      <tr><td>Stuck on the profile screen, saving does nothing</td><td><code>profiles</code> has no <code>role</code> column. The app selects it by name, the select fails, and the error is swallowed. Run the <code>alter table profiles add column if not exists role</code> line in SETUP.md.</td></tr>
+      <tr><td>Two emails to sign in</td><td><strong>Confirm email</strong> is on in Authentication → Providers. Turn it off: the magic link is the confirmation.</td></tr>
       <tr><td>Changes do not appear live</td><td>Realtime was not enabled. Re-run the four <code>alter publication</code> lines. A refresh will still pull everything.</td></tr>
-      <tr><td>Photos upload but do not display</td><td>The bucket is not public. Storage → desk-photos → Settings → make public.</td></tr>
     </table></div>
   </div>
 </section>

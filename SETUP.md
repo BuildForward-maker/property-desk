@@ -2,7 +2,7 @@
 
 Property Desk works fully on its own — open `index.html` and everything runs in
 your browser. You only need this if you want two people working from the same
-data, with photos and notes syncing between you.
+data, with tracking, notes and the legal checklist syncing between you.
 
 The connection form itself lives in the app, under **Settings** (the gear in the
 sidebar, or `⌘K` → “Open settings”). These are the steps around it.
@@ -13,7 +13,13 @@ Go to supabase.com , sign in with GitHub or email, and click New project. Name i
 
 ## 2. Create the tables and the photo bucket
 
-In the left sidebar open SQL Editor , click New query, paste the whole block below, and press Run. It creates five small tables, a public bucket for photos, and turns on live sync. You should see "Success. No rows returned."
+In the left sidebar open SQL Editor , click New query, paste the whole block below, and press Run. It creates five small tables, a public bucket, and turns on live sync. You should see "Success. No rows returned."
+
+**`desk_photos` and the `desk-photos` bucket are unused.** The app has no
+photo upload: nothing reads or writes that table or that bucket. They are
+left in the block because re-running it is harmless and an existing project
+already has them, but do not debug them, and do not read them as a feature
+that is broken.
 
 ```sql
 -- Property Desk: run this whole block once in Supabase → SQL Editor → New query → Run
@@ -143,8 +149,13 @@ create table if not exists profiles (
   email      text,
   name       text,
   mobile     text,
+  -- the app selects this column by name. Without it loadProfile() fails,
+  -- swallows the error, and leaves everybody stuck on the profile screen.
+  role       text default 'user',
   created_at timestamptz default now()
 );
+-- for a project created before the column existed
+alter table profiles add column if not exists role text default 'user';
 
 create table if not exists workspace_members (
   workspace  text not null,
@@ -175,7 +186,10 @@ language plpgsql security definer set search_path = public as $$
 declare w text;
 begin
   if auth.uid() is null then raise exception 'not signed in'; end if;
-  w := encode(gen_random_bytes(9), 'hex');
+  -- gen_random_uuid() is core Postgres and resolves whatever the search
+  -- path is; gen_random_bytes() is pgcrypto, which Supabase installs into
+  -- the extensions schema and `set search_path = public` hides.
+  w := replace(gen_random_uuid()::text, '-', '');
   insert into workspace_members(workspace, user_id, role)
     values (w, auth.uid(), 'owner');
   return w;
@@ -204,6 +218,35 @@ drop policy if exists profiles_self   on profiles;
 drop policy if exists profiles_lookup on profiles;
 create policy profiles_self on profiles for all
   using (id = auth.uid()) with check (id = auth.uid());
+
+-- Feedback the app sends from the sheet behind the dock. Anybody may write
+-- one, signed in or not; only an admin may read them back.
+create table if not exists feedback (
+  id         bigserial primary key,
+  user_id    uuid references auth.users on delete set null,
+  email      text,
+  rating     text,
+  section    text,
+  body       text,
+  created_at timestamptz default now()
+);
+alter table feedback enable row level security;
+
+create or replace function is_admin() returns boolean
+language sql security definer stable set search_path = public as $$
+  select exists (select 1 from profiles
+                 where id = auth.uid() and role = 'admin');
+$$;
+
+drop policy if exists feedback_write on feedback;
+drop policy if exists feedback_read  on feedback;
+create policy feedback_write on feedback for insert with check (true);
+create policy feedback_read  on feedback for all using (is_admin());
+
+-- the People tab. profiles_self above is for everyone; this is the one
+-- exception, and it is a read.
+drop policy if exists profiles_admin_read on profiles;
+create policy profiles_admin_read on profiles for select using (is_admin());
 
 -- "Add by email" asks this instead. It returns a uuid or null and nothing
 -- else, so an address that is not here leaks nothing and an address that is
@@ -248,9 +291,12 @@ create policy desk_prefs_members    on desk_prefs    for all
 ```
 
 Then, in **Authentication → Providers**, make sure **Email** is on and
-**Confirm email** is on; that is what makes the magic link a magic link. In
-**Authentication → URL Configuration**, add the address you published the file
-at to **Redirect URLs**, or the link will bounce.
+**Confirm email** is **OFF**. That is not a slip. The magic link already
+proves the address: the person clicks a link sent to it, which is the same
+proof a confirmation email asks for. Leave confirmation on and a new account
+has to click **two** emails before it can do anything, and the first one does
+not say why. In **Authentication → URL Configuration**, add the address you
+published the file at to **Redirect URLs**, or the link will bounce.
 
 ### Carrying rows from before accounts
 
@@ -285,6 +331,23 @@ Promotion is deliberate and has no button anywhere in the app:
 ```sql
 update profiles set role = 'admin' where email = 'you@example.com';
 ```
+
+### What Health cannot see, and why that is left alone
+
+Admin > Health counts rows across every workspace: memberships, tracked
+flats, checks, preferences and activity. The policies in 2b do not let it.
+`is_member()` is the only thing that opens those five tables, so an admin
+reading them gets their **own** workspaces and nothing else, and Health
+under-reports rather than failing. The People tab and Feedback do work, on
+`profiles_admin_read` and `feedback_read`.
+
+This is deliberately not fixed here, because the fix is not a documentation
+change. Row level security is row level: a policy letting an admin select
+`desk_tracking` hands them every note and every score anybody has written,
+not the two columns Health actually counts. If you want those numbers, the
+narrow way is a definer function per count that returns an integer and no
+rows, not a `for select using (is_admin())` on the table. Decide that
+deliberately rather than by pasting a policy.
 
 ## 2c. The two values in the file
 
@@ -437,7 +500,16 @@ To wipe a workspace, run `delete from desk_tracking where workspace =
 
 ## If something does not work
 
-Symptom Almost always Badge stays amber, "local mode" The URL or key is wrong, or the link lost its # portion. Some chat apps strip everything after the hash — send the link in a way that keeps it intact, or paste the values into the form directly. Badge is red, "connection failed" The SQL in step 2 was not run, or was run against a different project than the URL you pasted. Notes save but photos fail The storage bucket or its policies did not get created. Re-run the storage section of the SQL, and check Storage in the sidebar shows a desk-photos bucket marked public. Partner sees an empty dashboard Different workspace code. Compare the end of both links. Changes do not appear live Realtime was not enabled. Re-run the four alter publication lines. A refresh will still pull everything. Photos upload but do not display The bucket is not public. Storage → desk-photos → Settings → make public.
+| Symptom | Almost always |
+|---|---|
+| Badge stays amber, "local mode" | The URL or key is wrong, or the link lost its `#` portion. Some chat apps strip everything after the hash: send the link in a way that keeps it intact, or paste the values into the form directly. |
+| Badge is red, "connection failed" | The SQL in step 2 was not run, or was run against a different project than the URL you pasted. |
+| Stuck on the profile screen, saving does nothing | `profiles` has no `role` column. The app selects it by name, the select fails, and the error is swallowed. Run the `alter table profiles add column if not exists role` line in 2b. |
+| Two emails to sign in | **Confirm email** is on in Authentication → Providers. Turn it off: the magic link is the confirmation. |
+| "Could not create your workspace" on a new account | `create_workspace()` is missing, or `wm_insert` still carries the old claim arm. Re-run 2b. |
+| Partner sees an empty dashboard | They are not a member. Add them under Settings → Share with someone. A workspace code on its own grants nothing. |
+| Changes do not appear live | Realtime was not enabled. Re-run the `alter publication` lines. A refresh will still pull everything. |
+| Feedback will not send | The `feedback` table does not exist. Re-run 2b. |
 
 ## Sharing the file itself
 
@@ -449,8 +521,8 @@ For a real web link, free: drag the file onto Netlify Drop for a public URL in
 about ten seconds, no account needed. Cloudflare Pages or GitHub Pages if you
 want something permanent — commit it as `index.html` and turn Pages on.
 
-**Your notes and photos do not travel with the link.** Visit statuses, notes,
-scores and images are stored against whoever is viewing, not inside the file.
+**Your notes do not travel with the link.** Visit statuses, notes and scores
+are stored against whoever is viewing, not inside the file.
 That is exactly what the Supabase workspace above is for. To hand your working
 state to one person without setting a workspace up, use **Export everything as
 JSON** in Settings.
