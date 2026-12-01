@@ -1,6 +1,6 @@
 # Setting up sharing
 
-Property Desk works fully on its own — open `index.html` and everything runs in
+PropertyIQ works fully on its own — open `index.html` and everything runs in
 your browser. You only need this if you want two people working from the same
 data, with tracking, notes and the legal checklist syncing between you.
 
@@ -22,7 +22,7 @@ already has them, but do not debug them, and do not read them as a feature
 that is broken.
 
 ```sql
--- Property Desk: run this whole block once in Supabase → SQL Editor → New query → Run
+-- PropertyIQ: run this whole block once in Supabase → SQL Editor → New query → Run
 
 create table if not exists desk_tracking (
   workspace   text not null,
@@ -142,7 +142,7 @@ caller to choose. Until you run this, the app falls back to the old client-side
 insert and says so in Settings.
 
 ```sql
--- Property Desk: accounts. Run after the first block.
+-- PropertyIQ: accounts. Run after the first block.
 
 create table if not exists profiles (
   id         uuid primary key references auth.users on delete cascade,

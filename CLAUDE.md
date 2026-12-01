@@ -1,7 +1,13 @@
 # CLAUDE.md
 
-Property Desk — a single-file research and tracking tool for a Bengaluru property
+PropertyIQ — a single-file research and tracking tool for a Bengaluru property
 search. The entire app is `index.html` (~2,600 lines).
+
+**The product is PropertyIQ. The repo, the file and the storage key are
+not.** `LSKEY` is still `propertydesk:` and must stay: it is the localStorage
+namespace every existing user's tracking, answers and checklist are keyed to,
+and renaming it orphans their work on their own machine. Rename what a person
+reads; leave what a browser reads alone.
 
 ## How to work in this repo
 
@@ -1906,19 +1912,81 @@ about:
 Resist putting anything back up there. If something seems to need to be on
 every screen, it probably belongs on Home.
 
-### Home answers "what next", not "what exists"
+### Home is three sections, and all three are always there
 
-Five parts, in order: the profile pill, one gradient hero, your three areas,
-what moved, the sharing foot. There were four counter tiles as well; they
-restated Your activity, which has its own nav item and its own sub-tabs, and
-the hero already names the state in words. `nextAction()` picks the hero
-from state and returns `{state, line, cta, go}` — four states, and each one
-names an action rather than describing the situation:
+The old Home described the state it was in: a hero, your three areas, what
+moved. Somebody who had answered nothing saw a page saying so. **The problem
+was never that Home came first, it was that Home was empty**, and an empty
+first screen teaches nothing about whether the product knows anything.
+
+    A  Best suited to your answers   the five, or a prompt in the SAME slot
+    B  Areas you added               what they pinned, or the invitation
+    C  Bengaluru this week           three findings, three areas each
+
+**A keeps its slot when there are no answers.** The heading stays and a
+compact prompt fills it, so answering fills a labelled space rather than
+reorganising the page under somebody. Desktop puts five across, the phone
+shows three of the five and says "See all five"; all five are in the markup
+and CSS hides two, so there is one renderer and not two lists.
+
+**When nothing is pinned, the invitation IS section B**, not an empty box
+beside one. The button carries the count off `AREAS.length` rather than a
+typed number, and relabels itself once something is in there.
+
+**C is computed, never written.** `briefGroups()` returns all nine from the
+same functions every other screen reads: rising and cooling off `mktMoves()`,
+which is `growth26 - growth25` for the 17 Knight Frank track, and the froth
+group off `frothList()`, which is `(ask/reg)-1` for the 13 with published
+deeds. A group with fewer than three qualifying shows what qualifies and
+**says so** rather than padding to a round number, and an area already pinned
+drops out of C entirely, because otherwise it is on one screen twice: once as
+something they chose and once as something being suggested to them.
+
+The hero stays above all three. `nextAction()` picks it from state and
+returns `{state, line, cta, go}` — four states, each naming an action rather
+than describing the situation:
 
     empty      nothing tracked          → Explore
     tracked    tracked, none visited    → the route plan
     visited    visited, none shortlisted→ Your activity
     short      something shortlisted    → that property, with checks outstanding
+
+**Home stopped being a two-column grid.** It was `1.65fr / 1fr` with the hero
+left and "what moved" right; a section laid out in the 1fr of that split is
+what clipped "Sarjapur Road" to "S". Each section brings its own grid now and
+the wrap is a plain stack.
+
+### The pin is one control on six surfaces
+
+`pinBtn(name)` draws it, a single **capture-phase** listener on the document
+handles every one of them, and `paintPins()` repaints the circles in place
+rather than re-rendering three long lists to fill one of them. Capture, not
+bubble: a pin sits inside a card that opens on click, and a bubbling handler
+would run after the card's own and open the panel anyway.
+
+It is on Explore's ranked rows, the market table, the map popovers, the
+detail panel's own heading, Home's five and Home's briefing. Areas only: a
+project and a locality are not what "Areas you added" holds.
+
+**It is deliberately NOT behind `requireAccount()`**, which every other
+saving control is. The lock list is work that would be lost: a note, a score,
+a visit date. A pin is which areas somebody wants on their own first screen,
+and the person most likely to make one is the signed-out visitor who has just
+taken "Look around first" and landed on a Home whose middle section is the
+invitation to make one. Gating it would put the account in front of the thing
+that demonstrates why you would want one. Pins persist exactly as the intake
+does: local for everybody, `desk_prefs` under their own key when there is a
+workspace.
+
+### "Look around first" lands on Home
+
+It used to land on Explore's ranked 86, because with no answers there is no
+"your five" to show and a card asking them to answer the questions they had
+just declined would have been the wrong landing. That reasoning was sound
+while Home was empty. Home holds A's slot open under its own heading now,
+says what the five would be and how to get them, and carries the briefing and
+the pin invitation besides, so they arrive somewhere already theirs rather
+than at a list of 86.
 
 ### Where things live
 
@@ -1933,12 +2001,41 @@ Two screens showing the same 86 rows is the failure mode this structure exists
 to prevent. Before adding a list or a chart, check whether Market > Compare or
 Explore > Position already carries it.
 
-## Market is a dashboard, not a page
+## Market Trends leads with a table
 
-Market > Moving is an analytics surface and has a harder budget than any other
-screen: **one screen at 375, no scroll.** Everything on it is a tap target and
-nothing on it is long. The long content — the full chart, the ranked list,
-how to read it, the source — lives in the sheet behind each tile.
+The section is **Property Market Investment Trend**. The nav rail says
+"Market Trends" because the full phrase takes two lines in 211px, measured at
+62.94px against 44.7 for every other item; the section's own `<h1>` carries
+it in full and is no longer visually hidden.
+
+**Moving is a table now, and price growth and rental growth are the first two
+columns after the name**, in `--primary` heads, because they are what an
+investor opens this section for and they were four taps deep: behind a tile,
+behind a sheet, behind a ranked list. The sort runs on either of them, and
+there are filters for zone and for hiding high flood risk.
+
+**A dash is not a zero.** 17 of 86 locations are tracked for growth and 13
+have published deeds; everywhere else has no figure, which is a fact about
+the record rather than about the place. Nothing fills a gap with 0, an
+unpublished figure sorts **last** and never first, and the line under the
+table says which is which.
+
+The table scrolls inside itself at `max-height:58vh` with a sticky head: 86
+rows left at their own height buried the tiles and the ten sheets under a
+page and a half.
+
+**The phone keeps the name and the two growth columns and drops the other
+five**, which go into the row tap, where the area panel already holds all of
+them. The name carries one risk word where there is one, "floods" or
+"slowing", so the thing you would want to know before tapping is on the row.
+
+The KPI tiles and the ten metric sheets are unchanged and sit below the
+table. This replaced the Moving layout; it did not add a sixth destination.
+
+**The one-screen budget is gone with it.** Moving measured 1.00 screens and
+that rule is retired: a table of 86 scrolls by design. Measured now: 1.70 at
+375, 1.66 at 390, 1.63 at 1280. What follows describes the tiles, which are
+unchanged and still have their own floors.
 
 One markup, two grids, breaking at **1024px**. The same DOM lays out as a
 phone dashboard and as a twelve-column desktop one; there is no second design
@@ -2207,6 +2304,19 @@ where four fit.
 the new lens in for the chip used longest ago and what somebody just picked
 is always visible.
 
+**The lens orders the list beside the map, and it did not used to.** The
+tiles sorted on `LENS`; the column next to them was always ranked on the
+investment score, so choosing "Rental" recoloured the map and left the list
+in the order it was already in. One comparator, `lensCmp()`, now decides
+both, and `pickLens()` re-renders the list as well as the map. Writing the
+order twice is how the two came to disagree, and the tiles' own copy was
+missing `froth` and `stage` as well: both fell through to price growth. The
+list prints what it ordered on, because a list ranked by rental yield that
+shows only the investment score explains nothing.
+
+`lensCmp` sorts an unpublished figure **last**, never first. A dash is not a
+zero anywhere in this app and least of all at the top of a ranking.
+
 Below 1024 the arithmetic stops working at all — 354px of usable width
 against a 110px Filters button and an 86px chip — so the phone gets a
 different shape for the same state: a "Colour by" dropdown taking the
@@ -2432,13 +2542,23 @@ the duplicate rather than shrinking type.
 
 A detail-panel tab has its own budget: **about 1.2 screens**, measured as
 `#soBody.scrollHeight / 812`. Over that and something belongs in another tab or
-behind a fold. **Market > Moving has the hardest budget of all: 1.0.**
+behind a fold. Market > Moving used to have the hardest budget of all at 1.0;
+that went when it became a table.
 
 Known and accepted exceptions: **Explore > Your 5** (~2.65 — five cards at
 about 230px each) and its generic twin at ~2.81, **Listings** (the full
-directory of 106), the long-form **guide articles**, **Home** at ~1.36, and
-**Explore > Map** at ~2.79. The entry screen fits one screen with no scroll
-at 375x812, 390x844 and 1280x800, and must stay that way at all three.
+directory of 106), the long-form **guide articles**, **Explore > Map** at
+~2.79, **Market Trends** at ~1.70, and **Home**, now measured at
+
+    not answered   1,539px   1.90 at 375, 1.82 at 390
+    answered       1,861px   2.29 at 375, 2.20 at 390
+    desktop          991px   1.24 at 1280
+
+Home is on that list deliberately rather than by drift. It is a briefing: a
+page somebody reads down rather than a dashboard that has to fit one glance,
+and the fold falls inside "Areas you added" with the briefing below it, which
+is the right order to meet them in. The entry screen fits one screen with no
+scroll at 375x812, 390x844 and 1280x800, and must stay that way at all three.
 
 Map is on that list for a reason worth stating: at 375 it is 2,268px, of
 which the map itself is 420. The other 1,006 is the filter card, the band

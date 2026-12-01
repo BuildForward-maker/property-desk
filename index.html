@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Property Desk · Bengaluru</title>
+<title>PropertyIQ · Bengaluru</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -464,6 +464,86 @@ details.bd[open] summary:before{transform:rotate(90deg)}
 .hhero .act:hover{background:rgba(255,255,255,.9)}
 .hrows{margin-top:8px}
 .hsec:first-child{margin-top:18px}
+/* ---- Home's three sections ----
+ One card, three homes: the five, the pinned, and nothing else. A section is
+ a heading row and a grid, and the grid is the only thing that changes at the
+ breakpoint, so the phone and the desktop are the same markup. */
+.hsec{margin-top:22px}
+.hhd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+ flex-wrap:wrap;margin-bottom:10px}
+.hhd h2{font-size:15px;font-weight:800;margin:0;letter-spacing:-.01em}
+.hhd .hs{flex-basis:100%;font-size:12.5px;color:var(--muted);margin:2px 0 0;line-height:1.45}
+.hmore{font-size:12.5px}
+.hcds{display:grid;gap:9px;grid-template-columns:1fr}
+.hcd{position:relative;display:flex;background:var(--card);border:1px solid var(--line);
+ border-radius:var(--r-tile);padding:12px 13px}
+.hcd:hover{border-color:var(--primary)}
+.hcdhit{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;appearance:none;
+ background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;
+ color:inherit}
+.hcdtop{display:flex;align-items:center;gap:7px}
+.hcdr{font-family:var(--label);font-size:10px;font-weight:700;letter-spacing:.07em;
+ color:var(--muted)}
+.hcdn{font-size:14px;font-weight:700;color:var(--ink);
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* .hcds was very nearly the grid AND the card's own sub-line, which is the
+ collision this file keeps a list of. The sub-line is .hcdsub. */
+.hcdsub{font-size:11.5px;color:var(--muted);
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hcdpin{align-self:flex-start;margin-left:8px}
+/* the invitation, which IS the section when nothing is pinned */
+.hadd{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+ gap:2px;min-height:76px;border:1.5px dashed var(--line);border-radius:var(--r-tile);
+ background:none;cursor:pointer;font:inherit;color:var(--muted);padding:12px 13px;
+ text-align:left}
+.hadd:hover{border-color:var(--primary);color:var(--primary)}
+.haddp{position:relative;width:13px;height:13px;margin-bottom:4px}
+.haddp::before,.haddp::after{content:"";position:absolute;background:currentColor}
+.haddp::before{left:0;top:5.75px;width:13px;height:1.5px}
+.haddp::after{left:5.75px;top:0;width:1.5px;height:13px}
+.haddt{font-size:13px;font-weight:700;color:inherit}
+.hadds{font-size:11.5px;color:var(--muted)}
+/* the prompt that holds A's slot open before there are answers */
+.hprompt{background:var(--tint);border-radius:var(--r-tile);padding:16px 16px 15px}
+.hprompt p{margin:0}
+.hprompt p b{font-size:15px;font-weight:800;color:var(--ink)}
+.hprompt .hps{font-size:12.5px;color:var(--muted);line-height:1.5;margin:5px 0 12px;
+ max-width:52ch}
+/* the briefing */
+.hbg{display:grid;gap:10px;grid-template-columns:1fr}
+.hgrp{background:var(--card);border:1px solid var(--line);border-radius:var(--r-tile);
+ padding:13px 14px}
+.hgt{margin-bottom:8px}
+.hgt b{display:block;font-family:var(--label);font-size:10px;font-weight:700;
+ letter-spacing:.07em;text-transform:uppercase}
+.hgt small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.hgrp.up .hgt b{color:var(--good-fg)}
+.hgrp.dn .hgt b{color:var(--warn-fg)}
+.hgrp.fr .hgt b{color:var(--primary)}
+.hgr{display:flex;align-items:center;gap:8px;padding:7px 0;
+ border-top:1px solid var(--line-soft)}
+.hgr:first-of-type{border-top:0}
+.hgrhit{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;gap:2px 8px;
+ appearance:none;background:none;border:0;padding:0;font:inherit;text-align:left;
+ cursor:pointer;color:inherit}
+.hgn{font-size:13.5px;font-weight:700;color:var(--ink);
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hgv{font-size:13.5px;font-weight:800;color:var(--primary);white-space:nowrap;
+ font-variant-numeric:lining-nums}
+.hgs{grid-column:1/-1;font-size:11.5px;color:var(--muted);
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hgnone{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.45}
+/* The phone shows three of the five and says where the other two are. All
+ five are in the markup, so "See all five" is the same list and not a second
+ one; hiding two in CSS is what keeps one renderer for both widths. */
+@media(max-width:1023px){
+  .hcds5 .hcd:nth-child(n+4){display:none}
+}
+@media(min-width:1024px){
+  .hcds5{grid-template-columns:repeat(5,1fr)}
+  .hcds3{grid-template-columns:repeat(3,1fr)}
+  .hbg{grid-template-columns:repeat(3,1fr)}
+}
 .hrow{display:flex;align-items:center;gap:11px;width:100%;appearance:none;font:inherit;
  cursor:pointer;text-align:left;background:var(--card);border:1px solid var(--line);
  border-radius:var(--r-tile);padding:9px 12px;margin-top:7px;min-height:var(--tap)}
@@ -1271,9 +1351,65 @@ kbd{font:inherit;font-size:10.5px;border:1px solid var(--line);padding:1px 4px;b
 #sec-market .sechead{padding-top:18px;margin-bottom:0}
 #sec-market .headrow{align-items:center;margin-bottom:0}
 #sec-market .sechead .segmented{margin:0;flex:1;min-width:0}
-#sec-market .sechead h1{position:absolute;width:1px;height:1px;overflow:hidden;
- clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+/* The heading was visually hidden because the dashboard had to fit one
+ screen and the nav item said "Market" in the same glance. Neither still
+ holds: Moving is a table now and scrolls by design, and the rail says
+ "Market Trends" because the full phrase takes two lines in 211px. So the
+ section says its own name. */
+#sec-market .sechead h1{position:static;width:auto;height:auto;overflow:visible;
+ clip:auto;font-size:18px;font-weight:800;letter-spacing:-.01em;margin:0;
+ flex:1 1 100%}
 
+/* ---- the market table ----
+ Two growth columns first, in --primary heads, because they are what this
+ section is opened for. Everything after them is context and takes --muted
+ heads; on a phone those columns leave the table altogether and go into the
+ row's own panel, because nine columns in 339px is not a table, it is a
+ horizontal scroll nobody finds. */
+.mtwrap{margin-top:14px}
+.mtctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.mtfl{cursor:pointer}
+/* The table is 86 rows. Left to its own height it buries the tiles and the
+ ten sheets under a page and a half of scroll, so it scrolls inside itself
+ and the sticky head stays on screen while it does. */
+.mtscroll{overflow:auto;max-height:58vh;border:1px solid var(--line);
+ border-radius:var(--r-tile);background:var(--card)}
+.mtbl{width:100%;border-collapse:collapse;font-size:13px}
+.mtbl th{text-align:left;font-family:var(--label);font-size:9.5px;font-weight:700;
+ letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+ padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap;
+ background:var(--card);position:sticky;top:0;z-index:1}
+.mtbl th.mth{color:var(--primary)}
+.mtbl td{padding:8px 10px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+.mtbl tr:last-child td{border-bottom:0}
+.mtbl td.num,.mtbl th.num{text-align:right}
+.mtbl .mtg b{font-size:14px;font-weight:800;color:var(--primary);
+ font-variant-numeric:lining-nums}
+.mtbl .mdash{color:var(--muted)}
+.mtname{appearance:none;background:none;border:0;padding:0;font:inherit;font-weight:700;
+ color:var(--ink);cursor:pointer;text-align:left;min-height:var(--tap);
+ display:flex;flex-direction:column;justify-content:center;gap:1px}
+.mtname:hover{color:var(--primary)}
+.mtrisk{font-family:var(--label);font-size:9.5px;font-weight:700;letter-spacing:.06em;
+ text-transform:uppercase}
+.mtrisk.bad{color:var(--risk-fg)}
+.mtrisk.warn{color:var(--warn-fg)}
+.fpill{font-size:12px;font-weight:600;white-space:nowrap}
+.mtp{width:34px;text-align:center}
+.mtfoot{font-size:11.5px;line-height:1.5;color:var(--muted);margin:9px 0 0}
+/* the pin beside a panel's own name, and inside a map popover */
+#soTitle{display:flex;align-items:center;gap:10px}
+.sopin{flex:0 0 auto}
+.mpop{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.mpop b{flex:1;min-width:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);
+ white-space:nowrap}
+/* the phone keeps the name and the two growth columns and nothing else */
+@media(max-width:700px){
+  .mtbl .mtx{display:none}
+  .mtbl th{padding:9px 8px}
+  .mtbl td{padding:7px 8px}
+}
 .mktctl{display:none}
 .mnote{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;flex-basis:100%}
 .msel{margin:0}
@@ -2025,6 +2161,31 @@ td,th{border-color:var(--line)}
  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .acrole{font-family:var(--label);font-size:10px;font-weight:700;letter-spacing:.07em;
  text-transform:uppercase;color:var(--muted);flex:0 0 auto}
+/* ---- the pin ----
+ A 26px circle with a 44px reach from a pseudo-element, the same rule the
+ info dot and the carousel dot keep: the reach grows, the ring does not.
+ The glyph is drawn in CSS rather than swapped in script, so repainting a
+ pin is one class and never a round of innerHTML. */
+.pinb{position:relative;flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+ border:1.5px solid var(--line);background:var(--card);cursor:pointer;padding:0;
+ display:inline-flex;align-items:center;justify-content:center;
+ transition:background .15s ease,border-color .15s ease}
+.pinb::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;
+ transform:translate(-50%,-50%)}
+.pinb:hover{border-color:var(--primary)}
+.pinb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* the plus, and the tick it becomes */
+.pini{position:relative;width:11px;height:11px;display:block}
+.pini::before,.pini::after{content:"";position:absolute;background:var(--primary);
+ border-radius:1px;transition:transform .15s ease,width .15s ease,height .15s ease}
+.pini::before{left:0;top:4.75px;width:11px;height:1.5px}
+.pini::after{left:4.75px;top:0;width:1.5px;height:11px}
+.pinb.on{background:var(--grad-primary);border-color:transparent}
+.pinb.on .pini::before,.pinb.on .pini::after{background:#fff}
+/* the plus turns into a tick by rotating and shortening one arm */
+.pinb.on .pini{transform:rotate(-45deg) translate(1px,-1px)}
+.pinb.on .pini::before{width:11px;top:9px;left:0}
+.pinb.on .pini::after{height:6px;top:3.5px;left:0}
 .acctrow span{color:var(--muted)}
 .acctrow b{font-weight:700;word-break:break-all;text-align:right}
 
@@ -2607,26 +2768,16 @@ td,th{border-color:var(--line)}
   #sec-home .sechead .headrow{order:1;flex:1;min-width:0;margin:0}
   #sec-home .hprofile{order:2;margin:0;align-items:center}
   #sec-home .headrow .hdrmic{order:3}
-  .homewrap{max-width:none;display:grid;grid-template-columns:1.65fr 1fr;
- gap:20px;align-items:stretch}
-  .homewrap>.hhero{grid-column:1;grid-row:1;display:flex;flex-direction:column;
- justify-content:center;padding:34px 32px}
-  .homewrap>.hhero p.hx{font-size:34px;line-height:1.18;margin-bottom:22px}
+  /* Home is a stack of full-width sections now, not a two-column grid with a
+   hero and a "what moved" box beside it. Each section brings its own grid:
+   A five across, B and C three across. A section that laid itself out in
+   1fr of a 1.65/1 split is what clipped "Sarjapur Road" to "S". */
+  .homewrap{max-width:none}
+  .homewrap>.hhero{display:flex;flex-direction:column;justify-content:center;
+ padding:30px 32px}
+  .homewrap>.hhero p.hx{font-size:30px;line-height:1.18;margin-bottom:20px}
   .homewrap>.hhero .act{align-self:flex-start}
-  .homewrap>.hmoved{grid-column:2;grid-row:1;margin-top:0;background:var(--card);
- border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px}
-  .homewrap>.hareas{grid-column:1/-1;grid-row:2;margin-top:0}
-  .homewrap>.foldnote{grid-column:1/-1;grid-row:3;margin-top:0;align-self:start;height:auto}
-  .hareas .hrows{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  /* equal heights come from the grid stretching the row, not from a number
- typed into min-height */
-  .hareas .hrows{align-items:stretch}
-  .hareas .hrow{flex-direction:column;align-items:flex-start;justify-content:flex-start;
- gap:10px;padding:16px 18px;margin-top:0}
-  /* one padding for one component: the moved rows match the area cards */
-  .hmoved .hrow{padding:16px 18px;margin-top:8px}
-  .hareas .hrow .hn b{font-size:17px}
-  .hmoved .hrows{margin-top:4px}
+  .homewrap>.foldnote{margin-top:22px;align-self:start;height:auto}
   /* ---- Explore: a persistent split. The map never moves. ---- */
   #sec-explore.on{display:grid;grid-template-columns:400px minmax(0,1fr);
  grid-template-areas:"head head" "left right";gap:0 22px;align-items:start}
@@ -3061,13 +3212,24 @@ footer{padding:10px 0 0;border-top:1px solid var(--line);margin-top:18px}
 .gencard .act{background:#fff;color:var(--primary);border-color:#fff;font-weight:600}
 .gencard .act:hover{background:rgba(255,255,255,.9)}
 .genrows{display:block}
-.genrow{display:flex;align-items:center;gap:11px;width:100%;appearance:none;font:inherit;
- cursor:pointer;text-align:left;background:var(--card);border:1px solid var(--line);
+/* the row is a container now, not the button: the pin sits inside it and a
+ button inside a button is not markup a browser will keep */
+.genrow{display:flex;align-items:center;gap:8px;width:100%;
+ background:var(--card);border:1px solid var(--line);
  border-radius:var(--r-tile);padding:9px 12px;margin-top:7px;min-height:var(--tap)}
+.genhit{display:flex;align-items:center;gap:11px;flex:1;min-width:0;appearance:none;
+ font:inherit;cursor:pointer;text-align:left;background:none;border:0;padding:0;
+ color:inherit}
 .genrow:hover{border-color:var(--primary)}
 .genrow .gi{font-family:var(--label);font-size:11px;font-weight:700;color:var(--muted);
  min-width:20px;text-align:right}
 .genrow .gn{flex:1;min-width:0}
+/* what the lens ordered on, printed where the order can be checked */
+.glv{flex:0 0 auto;text-align:right;line-height:1.15}
+.glv b{display:block;font-size:14px;font-weight:800;color:var(--primary);
+ font-variant-numeric:lining-nums}
+.glv small{display:block;font-family:var(--label);font-size:9px;font-weight:700;
+ letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:1px}
 .genrow .gn b{display:block;font-size:14px;font-weight:600}
 .genrow .gn span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
 .fintro{display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -3224,7 +3386,7 @@ footer{padding:10px 0 0;border-top:1px solid var(--line);margin-top:18px}
 </div></div>
 <div id="signinSheet" role="dialog" aria-modal="true" aria-labelledby="siTitle"><div class="siscrim"></div><div class="sicard" id="siCard"><button type="button" class="pclose siX" aria-label="Close">×</button><div id="siBody"></div></div></div>
 <div id="keep" role="dialog" aria-modal="true" aria-labelledby="keepTitle"><div class="kscrim"></div><div class="kcard"><h2 id="keepTitle">Sign in to keep this</h2><p id="keepLine"></p><div class="kbtns"><button type="button" class="act" id="keepGo">Email me a link</button><button type="button" class="act ghost" id="keepNo">Not now</button></div></div></div>
-<div id="gate" data-grain role="dialog" aria-modal="true" aria-label="Sign in to Property Desk"><div class="gwrap" id="gwrap"></div></div>
+<div id="gate" data-grain role="dialog" aria-modal="true" aria-label="Sign in to PropertyIQ"><div class="gwrap" id="gwrap"></div></div>
 <div id="intake" data-grain role="dialog" aria-modal="true" aria-label="Set up your search"><button class="pclose" id="intakeClose" aria-label="Close" title="Close" hidden>✕</button><div class="iwrap" id="iwrap"></div></div>
 
 <div class="shell">
@@ -3232,10 +3394,10 @@ footer{padding:10px 0 0;border-top:1px solid var(--line);margin-top:18px}
 
 <div class="app">
 <aside class="sidebar" role="navigation" aria-label="Sections">
-  <div class="sb-brand"><b>Property Desk</b>Bengaluru</div>
+  <div class="sb-brand"><b>PropertyIQ</b>Bengaluru</div>
   <button class="sb-item" data-sec="home" aria-current="true"><span class="sb-ico"><span class="ico-g"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4 10 3l6.8 5.4"/><path d="M5 7.9V16a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V7.9"/><path d="M8.2 17v-4.4h3.6V17"/></svg></span></span><span class="sb-lab">Home</span></button>
   <button class="sb-item" data-sec="explore" aria-current="false"><span class="sb-ico"><span class="ico-g"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m12.8 7.2-1.6 4-4 1.6 1.6-4z"/></svg></span></span><span class="sb-lab">Explore</span></button>
-  <button class="sb-item" data-sec="market" aria-current="false"><span class="sb-ico"><span class="ico-g"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14.6 7.6 10l3 3 5.4-6"/><path d="M12.6 7h3.4v3.4"/></svg></span></span><span class="sb-lab">Market</span></button>
+  <button class="sb-item" data-sec="market" aria-current="false"><span class="sb-ico"><span class="ico-g"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14.6 7.6 10l3 3 5.4-6"/><path d="M12.6 7h3.4v3.4"/></svg></span></span><span class="sb-lab">Market Trends</span></button>
 <button class="sb-item" data-sec="listings" aria-current="false"><span class="sb-ico"><span class="ico-g"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.6" width="14" height="12.8" rx="1.6"/><path d="M3 8h14M7.6 8v8.4"/></svg></span></span><span class="sb-lab">Listings</span></button>
   <button class="sb-item" data-sec="shortlist" aria-current="false"><span class="sb-ico"><span class="ico-g"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3.4 2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7L3.2 8.4l4.7-.7z"/></svg></span></span><span class="sb-lab">Your activity</span><span class="sb-count" id="sbCount" hidden>0</span></button>
   <button class="sb-item" data-sec="admin" id="sbAdmin" aria-current="false" hidden><span class="sb-ico"><span class="ico-g"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.6 16.2 5v4.3c0 3.5-2.4 6.6-6.2 8.1-3.8-1.5-6.2-4.6-6.2-8.1V5z"/><path d="M7.6 10.1 9.3 11.8l3.1-3.4"/></svg></span></span><span class="sb-lab">Admin</span></button>
@@ -3357,7 +3519,7 @@ footer{padding:10px 0 0;border-top:1px solid var(--line);margin-top:18px}
 
 <section class="sec" id="sec-market">
   <div class="sechead">
-    <div class="headrow"><h1>Market</h1>
+    <div class="headrow"><h1>Property Market Investment Trend</h1>
       <div class="segmented" role="group" aria-label="Market view">
         <button data-msub="moving" aria-pressed="true">Moving</button>
         <button data-msub="compare" aria-pressed="false">Compare</button>
@@ -4170,7 +4332,7 @@ footer{padding:10px 0 0;border-top:1px solid var(--line);margin-top:18px}
     <div class="step"><div class="num">2</div><div>
       <h3>Create the tables</h3>
       <p style="font-size:14px">In the left sidebar open <strong>SQL Editor</strong>, click New query, paste the whole block below, and press Run. It creates five small tables, a bucket, and turns on live sync. You should see "Success. No rows returned." <strong><code>desk_photos</code> and the bucket are unused</strong>: nothing in the app reads or writes them, so do not debug them.</p>
-      <pre class="sql" id="sqlBlock">-- Property Desk: run this whole block once in Supabase → SQL Editor → New query → Run
+      <pre class="sql" id="sqlBlock">-- PropertyIQ: run this whole block once in Supabase → SQL Editor → New query → Run
 
 create table if not exists desk_tracking (
  workspace text not null,
@@ -4474,6 +4636,10 @@ const mem={};
  Any of those simply drops this key to the next tier down; nothing escapes.
  Signatures are unchanged, so track, checks and prefs all gain real
  persistence without touching a single call site. */
+/* NOT renamed with the product. This is the localStorage namespace, which
+ nobody sees and which every existing user's saved work is keyed to: change
+ it and their tracking, answers and checklist are orphaned on their own
+ machine. The visible name is PropertyIQ; the storage key stays. */
 const LSKEY='propertydesk:';
 const local={
  async get(k){
@@ -4643,6 +4809,78 @@ async function saveProfile(name,mobile){
  return row;
 }
 const dupe=e=>/duplicate key|already exists|23505/i.test((e&&(e.message||e.details))||'');
+/* ---- the pin ----
+ One control and one glyph, on every area card in the app: Explore's lists,
+ the ranked 86, the market table, the map popovers, the detail panel head and
+ the briefing. Tap fills it, tap again clears it, and the area appears or
+ disappears under "Areas you added". No sheet and no confirmation, because it
+ is a pin and not a decision.
+
+ It is NOT behind requireAccount(). Everything in the lock list is work that
+ would be lost: a note, a score, a visit date. A pin is which areas somebody
+ wants on their own first screen, and a signed-out person who has just taken
+ "Look around first" lands on a Home whose middle section is the invitation
+ to make one. Gating it would be putting the account in front of the thing
+ that demonstrates why you would want one.
+
+ Pins live in the same two places the intake does: local for everybody, and
+ desk_prefs under its own key when there is a workspace. */
+let PINS=[];
+const isPinned=n=>PINS.indexOf(n)>=0;
+const pinLabel=(n,on)=>(on?'Remove '+n+' from your home':'Add '+n+' to your home');
+function pinBtn(n,cls){
+ const on=isPinned(n);
+ return '<button type="button" class="pinb'+(on?' on':'')+(cls?' '+cls:'')+'"'
+  +' data-pin="'+esc(n)+'" aria-pressed="'+on+'"'
+  +' title="'+esc(pinLabel(n,on))+'" aria-label="'+esc(pinLabel(n,on))+'">'
+  +'<span class="pini" aria-hidden="true"></span></button>';
+}
+async function loadPins(){
+ try{ const v=await local.get('pins'); if(Array.isArray(v))PINS=v; }catch(e){}
+ if(MODE==='shared'&&sb&&CFG&&CFG.w){
+ try{
+  const {data}=await sb.from('desk_prefs').select('v')
+    .eq('workspace',CFG.w).eq('k','pins').limit(1);
+  if(data&&data[0]&&Array.isArray(data[0].v))PINS=data[0].v;
+ }catch(e){}
+ }
+ return PINS;
+}
+async function savePins(){
+ try{ await local.set('pins',PINS); }catch(e){}
+ if(MODE!=='shared'||!sb||!CFG||!CFG.w)return;
+ try{ await sb.from('desk_prefs').upsert({workspace:CFG.w,k:'pins',v:PINS,
+  updated_by:CFG.n||'someone',updated_at:new Date().toISOString()},
+  {onConflict:'workspace,k'});}catch(e){}
+}
+function togglePin(n){
+ if(!n)return;
+ PINS=isPinned(n)?PINS.filter(x=>x!==n):PINS.concat([n]);
+ savePins();
+ paintPins();
+}
+/* Repainted in place rather than re-rendered. The control is on six surfaces
+ and three of them are long lists; rebuilding all of them to fill one circle
+ would flash the page and lose the scroll. Home is the exception, because a
+ pin changes what belongs in two of its three sections. */
+function paintPins(){
+ document.querySelectorAll('[data-pin]').forEach(b=>{
+ const on=isPinned(b.dataset.pin);
+ b.classList.toggle('on',on);
+ b.setAttribute('aria-pressed',String(on));
+ b.setAttribute('aria-label',pinLabel(b.dataset.pin,on));
+ b.setAttribute('title',pinLabel(b.dataset.pin,on));
+ });
+ if(SEC==='home'&&typeof renderHome==='function')renderHome();
+}
+/* Capture, not bubble. A pin sits inside a card that opens on click, and a
+ bubbling handler would run AFTER the card's own and open the panel anyway. */
+document.addEventListener('click',e=>{
+ const b=e.target.closest?e.target.closest('[data-pin]'):null;
+ if(!b)return;
+ e.preventDefault(); e.stopPropagation();
+ togglePin(b.dataset.pin);
+},true);
 /* ---- a workspace is created, never claimed ----
  joinWorkspace(code) is gone, and with it the only way a person could put
  themselves into a workspace they were not added to. A code is not a key any
@@ -4917,7 +5155,7 @@ function renderGate(){
  const ok=GATE.ok?'<div class="gok">'+gEsc(GATE.ok)+'</div>':'';
  let body='';
  if(GATE.view==='signin'){
- body='<div class="gcard"><h1>Property Desk</h1>'
+ body='<div class="gcard"><h1>PropertyIQ</h1>'
   +'<p class="glede">Where to buy in Bengaluru, scored on what deeds actually record.</p>'
   +err+ok
   +'<div class="gfield"><label for="gEmail">Email</label>'
@@ -5032,7 +5270,7 @@ async function afterSignIn(){
  try{
  await pullTrack(); await pullChecks();
  subscribeRealtime(); renderFeed();
- await loadIntake(); applyIntake();
+ await loadIntake(); applyIntake(); await loadPins();
  renderVisits(); renderSoc(); updateCount();
  }catch(e){}
 }
@@ -5399,7 +5637,8 @@ const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').sl
  and nothing is rewritten, so every word of the original content survives. */
 const SECTIONS=['home','explore','market','listings','shortlist','admin'];
 /* what a section is called in a sentence, for the feedback note */
-const SECLABEL={home:'Home',explore:'Explore',market:'Market',listings:'Listings',
+const SECLABEL={home:'Home',explore:'Explore',market:'Property Market Investment Trend',
+ listings:'Listings',
  shortlist:'Your activity',admin:'Admin'};
 /* Legal and Negotiation left this list and became Shortlist sub-tabs of their
  own: they are things you do once something is tracked, not background
@@ -5829,6 +6068,7 @@ const ICONS={
   a list of four, which is why the bare one exists. */
  tag:'<path d="M10.8 2.8h5a1.4 1.4 0 0 1 1.4 1.4v5a1.4 1.4 0 0 1-.41.99l-6.6 6.6a1.4 1.4 0 0 1-1.98 0l-5-5a1.4 1.4 0 0 1 0-1.98l6.6-6.6a1.4 1.4 0 0 1 .99-.41z"/><circle cx="13.6" cy="6.4" r="1.15"/>',
  check:'<path d="M4.4 10.4 8 14l7.6-8.4"/>',
+ plus:'<path d="M10 4.4v11.2M4.4 10h11.2"/>',
  location:'<path d="M10 17.4s5.4-4.6 5.4-8.6a5.4 5.4 0 0 0-10.8 0c0 4 5.4 8.6 5.4 8.6z"/><circle cx="10" cy="8.6" r="2"/>',
  caution:'<path d="M10 3.4 2.9 16a1 1 0 0 0 .9 1.5h12.4a1 1 0 0 0 .9-1.5z"/><path d="M10 8.2v3.6M10 14.2v.1"/>',
  flood:'<path d="M2.6 13.4c1.3 0 1.3 1.2 2.6 1.2s1.3-1.2 2.6-1.2 1.3 1.2 2.6 1.2 1.3-1.2 2.6-1.2 1.3 1.2 2.6 1.2"/><path d="M2.6 16.8c1.3 0 1.3 1.2 2.6 1.2"/><path d="M10 2.6s3.6 3.9 3.6 6.2a3.6 3.6 0 0 1-7.2 0C6.4 6.5 10 2.6 10 2.6z"/>',
@@ -6938,12 +7178,18 @@ function genericCard(){
 }
 function genericRow(a,i){
  const b=scoreBand(investScore(a));
- return '<button type="button" class="genrow" data-openanl="'+esc(a.n)+'">'
+ /* the lens decides the order, so it has to say what it ordered on: a list
+  ranked by rental yield that prints the investment score explains nothing */
+ const byLens=LENS!=='sweet';
+ return '<div class="genrow'+(byLens?' bylens':'')+'">'
+  +'<button type="button" class="genhit" data-openanl="'+esc(a.n)+'">'
   +'<span class="gi">'+(i+1)+'</span>'
   +scoreBadge(investScore(a),'sm')
   +'<span class="gn"><b>'+esc(a.n)+'</b><span>'+esc(a.z)+' Bengaluru \u00b7 '
   +esc(b.lab)+' \u00b7 \u20b9'+Math.round(basisVal(a)).toLocaleString('en-IN')+'/sqft</span></span>'
-  +'</button>';
+  +(byLens?'<span class="glv"><b>'+esc(String(heatVal(a)))+'</b><small>'
+    +esc(lensLab(LENS))+'</small></span>':'')
+  +'</button>'+pinBtn(a.n)+'</div>';
 }
 /* ---- the whole city, ranked for everybody ----
  Twenty, not eighty-six. Somebody who skipped the questions has no frame for
@@ -6956,11 +7202,12 @@ function genericRow(a,i){
  working product rather than on a card asking them to answer questions. */
 function fillGeneric20(host){
  if(!host)return;
- const all=AREAS.slice().sort((a,b)=>investScore(b)-investScore(a));
+ const all=AREAS.slice().sort(lensCmp);
  const show=all.slice(0,20);
  host.innerHTML=genericCard()
  +'<div class="fintro"><span>Top '+show.length+' of '+all.length
- +', ranked on the investment score</span></div>'
+ +', ranked on '+esc(LENS==='sweet'?'the investment score':lensLab(LENS).toLowerCase())
+ +'</span></div>'
  +'<div class="genrows">'+show.map(genericRow).join('')+'</div>'
  +'<button class="ilink mmore" data-genall="1">See all '+mktAreas().length
  +' ranked \u2192</button>';
@@ -7363,7 +7610,7 @@ function mktSupply(){
 function mktExport(){
  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
  const p=KFCITY[MKTPERIOD], per=(MKTPERIODS.find(x=>x[0]===MKTPERIOD)||['',''])[1];
- const rows=[['Property Desk, Bengaluru market'],[ 'Period',per],
+ const rows=[['PropertyIQ, Bengaluru market'],[ 'Period',per],
    ['Zone filter',MKTZONE||'all zones'],[],
    ['City figures'],['Average price per sqft',p.price],['Unsold stock',p.unsold],
    ['Quarters to clear',p.qts],['Sold in the half',p.sales],['Launched in the half',p.launch],[],
@@ -7431,6 +7678,78 @@ function marketCtl(){
   +'does not touch them. It filters the location-level panels below.</span>'
 
 }
+/* ---- the table ----
+ Price growth and rental growth are what an investor opens this section for,
+ and they were four taps deep: behind a tile, behind a sheet, behind a ranked
+ list. They are the two columns straight after the name now, in --primary
+ heads, and the sort runs on either of them.
+
+ A DASH IS NOT A ZERO. Only 17 of 86 locations are tracked for growth and 13
+ have published deeds; everywhere else has no figure, which is a fact about
+ the record and not about the place. Nothing here fills a gap with 0, nothing
+ sorts a gap to the top, and the line under the table says so.
+
+ The KPI tiles and the ten sheets are unchanged and sit below it. This is the
+ Moving layout rebuilt, not a sixth destination. */
+let MKTSORT='price', MKTHIDEFLOOD=false;
+const MKTCOLS=[['price','Price growth'],['rent','Rental growth']];
+function mktTblRows(){
+ let rows=mktAreas().slice();
+ if(MKTHIDEFLOOD)rows=rows.filter(a=>floodOf(a).tier!=='high');
+ const val=a=>MKTSORT==='rent'?(a.ry==null?null:a.ry):(a.growth26==null?null:a.growth26);
+ return rows.sort((a,b)=>{
+ const x=val(a),y=val(b);
+ if(x===null&&y===null)return a.n.localeCompare(b.n);
+ if(x===null)return 1;          /* unpublished sorts last, never first */
+ if(y===null)return -1;
+ return y-x;
+ });
+}
+const mktNum=(v,suf)=>v==null?'<span class="mdash">\u2014</span>'
+ :'<b>'+v+(suf||'')+'</b>';
+function mktTable(){
+ const rows=mktTblRows();
+ const nGrowth=rows.filter(a=>a.growth26!=null).length;
+ const body=rows.map(a=>{
+ const f=floodOf(a), fr=frothPct(a), st=stageOf(a)[0], pp=pipeShown(a);
+ /* the phone gets one word, and only where there is one worth having */
+ const risk=f.tier==='high'?'floods':(a.trend==='stalled'||(a.growth26!=null&&a.growth25!=null&&a.growth26<a.growth25)?'slowing':'');
+ return '<tr data-mrow="'+esc(a.n)+'">'
+  +'<td class="mtn"><button type="button" class="mtname" data-openarea="'+esc(a.n)+'">'
+   +esc(a.n)+(risk?'<small class="mtrisk '+(risk==='floods'?'bad':'warn')+'">'+risk+'</small>':'')
+   +'</button></td>'
+  +'<td class="num mtg">'+mktNum(a.growth26,'%')+'</td>'
+  +'<td class="num mtg">'+mktNum(a.ry==null?null:a.ry,'%')+'</td>'
+  +'<td class="num mtx">\u20b9'+a.ask.toLocaleString('en-IN')+'</td>'
+  +'<td class="num mtx">'+(a.reg?'\u20b9'+a.reg.toLocaleString('en-IN')
+    :'<span class="mdash">\u2014</span>')+'</td>'
+  +'<td class="mtx">'+esc(st)+'</td>'
+  +'<td class="mtx"><span class="fpill" style="color:'+f.meta.c+'">'+esc(f.meta.lab)+'</span></td>'
+  +'<td class="num mtx">'+(pp?pp.toFixed(1):'<span class="mdash">\u2014</span>')+'</td>'
+  +'<td class="mtp">'+pinBtn(a.n)+'</td>'
+  +'</tr>';
+ }).join('');
+ return '<div class="mtwrap">'
+  +'<div class="mtctl">'
+   +'<span class="segmented msel" role="group" aria-label="Sort">'
+    +MKTCOLS.map(c=>'<button data-msort="'+c[0]+'" aria-pressed="'+(c[0]===MKTSORT)+'">'
+      +c[1]+'</button>').join('')+'</span>'
+   +'<button type="button" class="chip mtfl'+(MKTHIDEFLOOD?' on':'')+'" data-mflood="1"'
+    +' aria-pressed="'+MKTHIDEFLOOD+'">Hide high flood risk</button>'
+  +'</div>'
+  +'<div class="mtscroll"><table class="mtbl"><thead><tr>'
+   +'<th>Area</th>'
+   +'<th class="num mth">Price growth</th><th class="num mth">Rental growth</th>'
+   +'<th class="num mtx">Asking</th><th class="num mtx">Deeds</th>'
+   +'<th class="mtx">Market stage</th><th class="mtx">Flood</th>'
+   +'<th class="num mtx">Pipeline</th><th class="mtp"><span class="vh">Pin</span></th>'
+  +'</tr></thead><tbody>'+body+'</tbody></table></div>'
+  +'<p class="mtfoot">A dash is a figure nobody publishes, never a zero. '
+  +'Price growth is Knight Frank\u2019s reading for the '+nGrowth+' locations they '
+  +'track; the rest have none and are not guessed at. Deeds are what the '
+  +'sub-registrar records where it records anything.</p>'
+ +'</div>';
+}
 function marketDash(){
  const p=KFCITY[MKTPERIOD], prevKey=MKTPREV[MKTPERIOD], q=prevKey?KFCITY[prevKey]:null;
  const fm=frothMedian(), nFroth=frothList().length;
@@ -7445,6 +7764,7 @@ function marketDash(){
    .map(z=>[z,K[z].qts]).sort((a,b)=>b[1]-a[1])[0]||['\u2014',0];
  const rising=m.filter(x=>x.d>=RISE_THRESHOLD).length, slow=m.filter(x=>x.d<=-RISE_THRESHOLD).length;
  return ''
+  +mktTable()
   +'<div class="mgrid">'
   +'<button type="button" class="mhero'+(fm===null?' thin':'')+'" data-mkt="froth">'
    +'<span class="hl">Ask over registered deeds</span>'
@@ -7842,6 +8162,10 @@ function renderMarket(){
  e.stopPropagation(); MKTZONE=b.dataset.mzone; renderMarket();}));
  sec.querySelectorAll('[data-mexport]').forEach(b=>b.addEventListener('click',e=>{
  e.stopPropagation(); mktExport();}));
+ host.querySelectorAll('[data-msort]').forEach(b=>b.addEventListener('click',e=>{
+ e.stopPropagation(); MKTSORT=b.dataset.msort; renderMarket();}));
+ host.querySelectorAll('[data-mflood]').forEach(b=>b.addEventListener('click',e=>{
+ e.stopPropagation(); MKTHIDEFLOOD=!MKTHIDEFLOOD; renderMarket();}));
  host.querySelectorAll('[data-unpick]').forEach(b=>b.addEventListener('click',()=>{
  PICK3=PICK3.filter(n=>n!==b.dataset.unpick); renderMarket();}));
  const add=document.getElementById('pickAdd');
@@ -8021,43 +8345,102 @@ function blockNext(){
   +'<button class="act" id="hNext">'+esc(a.cta)+'</button></div>';
 }
 
-/* ---- the three areas the answers point at, with what the money buys ---- */
-function blockAreas(){
- const top=topAreas(3); if(!top.length)return '';
- const cap=budCap(), hubs=selectedHubs();
- const rows=top.map(a=>{
- const sq=sqftFor(a,cap);
- const cm=hubs.length?commuteScore(a,hubs):null;
- const bits=[];
- bits.push(sq?sq.toLocaleString('en-IN')+' sqft on your budget':'\u20b9'+Math.round(basisVal(a)).toLocaleString('en-IN')+'/sqft');
- if(cm)bits.push(cm.mins+' min '+(cm.via==='metro'?'by metro':'by car')+' to '+HUBLABEL[cm.hub].replace(/ \/.*$/,''));
- return '<button type="button" class="hrow" data-harea="'+esc(a.n)+'">'
-   +scoreBadge(personalised()?areaFit(a):investScore(a),'sm')
-   +'<span class="hn"><b>'+esc(a.n)+'</b><span>'+esc(bits.join(' \u00b7 '))+'</span></span></button>';
- }).join('');
- return '<div class="hsec hareas"><h2>Your three areas</h2>'
-  +(personalised()?'':'<p class="hs">Ranked overall until you answer the questions.</p>')
-  +'<div class="hrows">'+rows+'</div></div>';
-}
+/* ---- Home, three sections, always all three ----
+ The old Home described the state it was in: one hero, three areas, two
+ movers. Somebody who had answered nothing saw a page that said so. The
+ problem was never that Home came first, it was that Home was empty, and an
+ empty first screen teaches nothing about whether the product knows anything.
 
-/* ---- two rows only: the fastest riser and the fastest faller ---- */
-function blockMoved(){
- const m=mktMoves();
- const up=m.filter(x=>x.d>=RISE_THRESHOLD).sort((x,y)=>y.d-x.d);
- const dn=m.filter(x=>x.d<=-RISE_THRESHOLD).sort((x,y)=>x.d-y.d);
- const pick=[];
- if(up.length)pick.push([up[0],'up']);
- if(dn.length)pick.push([dn[0],'dn']);
- if(!pick.length)return '';
- const rows=pick.map(([x,dir])=>
-  '<button type="button" class="hrow" data-harea="'+esc(x.a.n)+'">'
-  +'<span class="hn"><b>'+esc(x.a.n)+'</b><span>'+x.a.growth25+'% \u2192 '+x.a.growth26+'% a year</span></span>'
-  +'<span class="hd '+dir+'">'+(x.d>0?'+':'')+x.d+' pts</span></button>').join('');
- return '<div class="hsec hmoved"><h2>What moved</h2>'
-  +'<p class="hs">Biggest change against last year.</p>'
-  +'<div class="hrows">'+rows+'</div></div>';
+ A  Best suited to your answers. The five, or, with no answers, a prompt in
+    the SAME slot under the SAME heading. The slot is kept rather than
+    removed, so answering fills a labelled space instead of reorganising the
+    page under somebody.
+ B  Areas you added. What they pinned, and when nothing is pinned the
+    invitation IS the section rather than an empty box beside one.
+ C  Bengaluru this week. Three findings, three named areas each, all nine
+    computed off the same data every other screen reads. Nothing is typed,
+    and a group with fewer than three qualifying shows what qualifies and
+    says so rather than padding to a round number. */
+function homeCard(a,i){
+ const sc=personalised()?areaFit(a):investScore(a);
+ const g=a.growth26!=null?a.growth26+'% a year':'₹'+Math.round(basisVal(a)).toLocaleString('en-IN')+'/sqft';
+ return '<div class="hcd">'
+  +'<button type="button" class="hcdhit" data-openarea="'+esc(a.n)+'">'
+   +'<span class="hcdtop">'+scoreBadge(sc,'sm')
+   +(i!=null?'<span class="hcdr">'+(i+1)+'</span>':'')+'</span>'
+   +'<span class="hcdn">'+esc(a.n)+'</span>'
+   +'<span class="hcdsub">'+esc(a.z)+' · '+esc(g)+'</span>'
+  +'</button>'+pinBtn(a.n,'hcdpin')+'</div>';
 }
-
+/* A */
+function homeFive(){
+ const H='<h2>Best suited to your answers</h2>';
+ if(!personalised()){
+ return '<section class="hsec hsecA"><div class="hhd">'+H+'</div>'
+  +'<div class="hprompt"><p><b>Start with 5 areas that fit your answers</b></p>'
+  +'<p class="hps">Seven questions, about four minutes. We score every '
+  +'researched area against your commute, your budget and your timing.</p>'
+  +'<button type="button" class="act small" data-hask="1">Answer 7 questions</button>'
+  +'</div></section>';
+ }
+ const five=topAreas(5);
+ if(!five.length)return '';
+ return '<section class="hsec hsecA"><div class="hhd">'+H
+  +'<button type="button" class="ilink hmore" data-hfive="1">See all five →</button></div>'
+  +'<div class="hcds hcds5">'+five.map((a,i)=>homeCard(a,i)).join('')+'</div></section>';
+}
+/* B */
+function homePinned(){
+ const list=PINS.map(n=>AREAS.find(a=>a.n===n)).filter(Boolean);
+ const add='<button type="button" class="hadd" data-haddmore="1">'
+  +'<span class="haddp" aria-hidden="true"></span>'
+  +'<span class="haddt">'+(list.length?'Add more areas':'Add any area to your home')+'</span>'
+  +(list.length?'':'<span class="hadds">pin from '+AREAS.length+' researched areas</span>')
+  +'</button>';
+ return '<section class="hsec hsecB"><div class="hhd"><h2>Areas you added</h2></div>'
+  +'<div class="hcds hcds3">'+list.map(a=>homeCard(a)).join('')+add+'</div></section>';
+}
+/* C ---- the briefing ----
+ Three groups, each computed and each naming where it got its figure. An area
+ already pinned drops out: it is on this screen twice otherwise, once as
+ something they chose and once as something being suggested to them. */
+function briefGroups(){
+ const free=a=>!isPinned(a.n);
+ const moves=mktMoves().filter(x=>free(x.a)&&x.a.growth25!=null&&x.a.growth26!=null);
+ const up=moves.filter(x=>x.d>0).sort((a,b)=>b.d-a.d).slice(0,3);
+ const dn=moves.filter(x=>x.d<0).sort((a,b)=>a.d-b.d).slice(0,3);
+ const fr=frothList().filter(x=>free(x.a)).slice(0,3);
+ return [
+ {k:'up',tone:'good',t:'Rising fastest',s:'',
+  rows:up.map(x=>({a:x.a,v:(x.d>0?'+':'')+x.d+' pts',sub:'was '+x.a.growth25+'%, now '+x.a.growth26+'%'}))},
+ {k:'dn',tone:'warn',t:'Cooling down',s:'Still being sold as hot',
+  rows:dn.map(x=>({a:x.a,v:x.d+' pts',sub:'was '+x.a.growth25+'%, now '+x.a.growth26+'%'}))},
+ {k:'fr',tone:'pri',t:'Asking furthest above deeds',s:'Where there is room to argue',
+  rows:fr.map(x=>({a:x.a,v:'+'+x.v+'%',
+   sub:'asking ₹'+x.a.ask.toLocaleString('en-IN')+' · deeds ₹'+x.a.reg.toLocaleString('en-IN')}))}
+ ];
+}
+function homeBrief(){
+ const gs=briefGroups();
+ if(!gs.some(g=>g.rows.length))return '';
+ return '<section class="hsec hsecC"><div class="hhd"><h2>Bengaluru this week</h2>'
+  +'<p class="hs">Read off the same figures every other screen uses. Nothing here is written down.</p></div>'
+  +'<div class="hbg">'+gs.map(g=>
+  '<div class="hgrp '+g.k+'"><div class="hgt"><b>'+esc(g.t)+'</b>'
+   +(g.s?'<small>'+esc(g.s)+'</small>':'')+'</div>'
+   +(g.rows.length
+    ?g.rows.map(r=>'<div class="hgr">'
+      +'<button type="button" class="hgrhit" data-openarea="'+esc(r.a.n)+'">'
+       +'<span class="hgn">'+esc(r.a.n)+'</span>'
+       +'<span class="hgv">'+esc(r.v)+'</span>'
+       +'<span class="hgs">'+esc(r.sub)+'</span></button>'
+      +pinBtn(r.a.n,'hgpin')+'</div>').join('')
+    :'<p class="hgnone">Nothing qualifies this period.</p>')
+   +(g.rows.length&&g.rows.length<3
+     ?'<p class="hgnone">Only '+g.rows.length+' qualif'+(g.rows.length===1?'ies':'y')
+      +' this period.</p>':'')
+  +'</div>').join('')+'</div></section>';
+}
 /* ---- block 3: what the answers mean, derived not canned ---- */
 function findings(){
  if(!personalised())return [];
@@ -8144,12 +8527,23 @@ function renderHome(){
  const live=document.getElementById('hLive');
  if(live)live.hidden=(MODE!=='shared');
  const a=nextAction();
- host.innerHTML=blockNext()+blockAreas()+blockMoved()+blockFindings();
+ /* the hero stays at the top and still names one action; the three sections
+  are what sits under it, and all three are always drawn */
+ host.innerHTML=blockNext()+homeFive()+homePinned()+homeBrief()+blockFindings();
  const n=document.getElementById('hNext'); if(n)n.addEventListener('click',a.go);
  document.querySelectorAll('#sec-home [data-hedit]').forEach(x=>
  x.addEventListener('click',()=>openIntake(+x.dataset.hedit||0)));
  host.querySelectorAll('[data-harea]').forEach(x=>
  x.addEventListener('click',()=>{goSection('explore');showArea(x.dataset.harea);}));
+ host.querySelectorAll('[data-openarea]').forEach(x=>
+ x.addEventListener('click',()=>showArea(x.dataset.openarea)));
+ host.querySelectorAll('[data-hask]').forEach(x=>x.addEventListener('click',()=>openIntake(0)));
+ host.querySelectorAll('[data-hfive]').forEach(x=>
+ x.addEventListener('click',()=>{goSection('explore');setExploreMode('five');}));
+ /* "Add more areas" is the ranked 86 with a pin on every row, which is the
+  one place that list already lives */
+ host.querySelectorAll('[data-haddmore]').forEach(x=>
+ x.addEventListener('click',()=>openMetricSheet('rank')));
 }
 
 /* ---- shortlist count ---- */
@@ -8914,6 +9308,10 @@ function kfMomentum(){
   .sort((x,y)=>y.d-x.d||y.a.growth26-x.a.growth26);
 }
 
+/* the five stages in the order the eye reads them, cheapest-with-most-ahead
+ first, so "Market stage" can sort a column as well as colour a tile */
+const STAGEORD={'Sweet spot':5,'Emerging':4,'Booming now':3,'Steady':2,'Prime / boomed':1};
+const stageOrd=a=>STAGEORD[stageOf(a)[0]]||0;
 function stageOf(a){
  const m=trueMid(a);
  if(m>=13000) return ['Prime / boomed','#A3282F'];
@@ -9184,7 +9582,8 @@ function renderHeatMap(){
  color:'#12211D', weight:1, opacity:.55
   });
  dot.bindTooltip(a.n+' \u2014 '+heatVal(a),{direction:'top',offset:[0,-2]});
- dot.bindPopup('<b>'+a.n+'</b><br>'+a.z+' \u00b7 '+a.cor
+ dot.bindPopup('<div class="mpop"><b>'+esc(a.n)+'</b>'+pinBtn(a.n)+'</div>'
+   +esc(a.z)+' \u00b7 '+esc(a.cor)
    +'<br>ask \u20b9'+a.ask.toLocaleString('en-IN')+'/sqft'
    +'<br>sweet-spot score '+s);
  dot.on('click',()=>showArea(a.n));
@@ -9207,13 +9606,33 @@ function pipeChip(a){
   +esc(t.l.replace(/^the /,'').replace(/ \(.*$/,''))
   +(when?' \u00b7 '+when.replace(/^\w+ /,''):'')+'</span>';
 }
+/* ---- one comparator for the lens, and everything the lens orders uses it ----
+ The map tiles sorted on LENS and the list beside them did not: it was always
+ ranked on the investment score, so choosing "Rental" recoloured the map and
+ left the column next to it in the order it was already in. Two places
+ deciding the same thing is how they came to disagree, so there is one.
+ froth and stage were missing from the tiles' own version too; they fell
+ through to price growth. */
+function lensCmp(a,b){
+ switch(LENS){
+ case 'flood': return floodOf(b).meta.ord-floodOf(a).meta.ord;
+ case 'pipe':  return pipeShown(b)-pipeShown(a);
+ case 'sweet': return sweetScore(b)-sweetScore(a);
+ case 'rent':  return b.ry-a.ry;
+ case 'froth': {const x=frothPct(a),y=frothPct(b);
+   /* a dash is not a zero: no published figure sorts last, not best */
+   if(x===null&&y===null)return 0;
+   if(x===null)return 1;
+   if(y===null)return -1;
+   return y-x;}
+ case 'stage': return (stageOrd(b)-stageOrd(a));
+ default:      return b.py-a.py;
+ }
+}
 function renderHeat(){
  const zones=ZF?[ZF]:['East','South','North','West','Central'];
  document.getElementById('heatGrid').innerHTML=zones.map(z=>{
- const list=AREAS.filter(a=>a.z===z&&!floodHidden(a)).sort((a,b)=>
- LENS==='flood'?floodOf(b).meta.ord-floodOf(a).meta.ord:
- LENS==='pipe'?pipeShown(b)-pipeShown(a):
- LENS==='sweet'?sweetScore(b)-sweetScore(a):LENS==='rent'?b.ry-a.ry:b.py-a.py);
+ const list=AREAS.filter(a=>a.z===z&&!floodHidden(a)).sort(lensCmp);
  if(!list.length)return '';
  const zi=ZONEINFO[z]||{};
  const cors=[...new Set(list.map(a=>a.cor))];
@@ -9436,6 +9855,13 @@ function openPanel(o){
  const bar=document.getElementById('soActions');
  bar.innerHTML=o.actions||'';
  if(o.wireActions)o.wireActions(bar);
+ /* the pin belongs beside the name, not in the action bar: it is what this
+  thing IS to them, not something they do to it. Areas only; a project and a
+  locality are not what "Areas you added" holds. */
+ const ttl=document.getElementById('soTitle');
+ if(ttl&&o.kind==='area'&&o.name){
+ ttl.innerHTML=esc(o.name)+pinBtn(o.name,'sopin');
+ }
  setPanelTab(o.tab||'overview');
 }
 function setPanelTab(k){
@@ -10109,6 +10535,8 @@ function pickLens(k){
  LENSMRU=[k].concat(LENSMRU.filter(x=>x!==k));
  closeLensMenu();
  renderLensRow(); renderHeat(); renderHeatMap();
+ /* and the list beside the map, which is the half that used to be missed */
+ renderGeneric20(); renderYourFive();
 }
 function lensMenuHTML(rest){
  return '<div class="lensmenu" id="lensMenu" role="menu">'
@@ -11831,10 +12259,13 @@ async function skipIntake(){
  if(!INTAKE.done){INTAKE.skipped=true;INTAKE.done=false;}
  try{await saveIntake();}catch(e){}
  applyIntake(); closeIntake();
- /* with no answers there is no "your five", so land on the whole city ranked
- for everybody rather than on a card asking them to answer the questions
- they have just declined */
- if(first){goSection('explore'); setExploreMode(defaultExploreMode());}
+ /* It used to land on Explore: the whole city ranked, because with no answers
+  there is no "your five" to show. That was the right answer when Home was
+  empty. Home holds the slot open under its own heading now, says what the
+  five would be and how to get them, and carries the briefing and the pin
+  invitation besides, so somebody who declined the questions arrives
+  somewhere that is already theirs rather than at a list of 86. */
+ if(first)goSection('home');
 }
 function closeIntake(){
  ezRotStop();
@@ -12290,7 +12721,7 @@ function scrVoice(){
    +'<span class="ezorb o1"></span><span class="ezorb o2"></span></div>'
   +'<div class="ezbrand">'
    +'<span class="ezmark">'+uiIcon('home','nav',false)+'</span>'
-   +'<span class="ezid"><span class="ezname">Property Desk</span>'
+   +'<span class="ezid"><span class="ezname">PropertyIQ</span>'
     +'<span class="ezcity">Bengaluru</span></span>'
    +(AUTH.state==='out'
      ?'<button type="button" class="ezin" id="ezSignin">'
@@ -14181,7 +14612,7 @@ document.getElementById('exportBtn').addEventListener('click',()=>{
  if(!requireAccount('export'))return;
  const b=new Blob([JSON.stringify({track,checks},null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(b);
- a.download='bengaluru-property-desk.json';a.click();});
+ a.download='bengaluru-propertyiq.json';a.click();});
 document.getElementById('printBtn').addEventListener('click',()=>window.print());
 
 async function boot(){
@@ -14190,6 +14621,7 @@ async function boot(){
  renderMarketTables();
  const connected=await initSupabase();
  await loadIntake();
+ await loadPins();
  await loadNavMini();
  if(connected){
  await pullTrack(); await pullChecks();
