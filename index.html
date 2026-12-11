@@ -2433,6 +2433,69 @@ td,th{border-color:var(--line)}
   #intake .iwrap:has(.plgrid) .iqbody{max-width:none;padding:0}
 }
 
+/* ---- the investment placard, three columns ----
+ It had no desktop layout at all: at 1280 it drew the 560px phone column in
+ the middle of the window with the lock card floating over the page. The
+ header spans the width now, the three cards sit 1.15 / 1 / 1, and the lock
+ covers the two columns beside the first rather than everything.
+
+ Below 1024 every wrapper is display:contents and every desktop-only piece is
+ display:none, so the phone's DOM renders exactly what it rendered before: the
+ chip, the first card, and the other two behind the lock. */
+.pihead,.pihl,.pigrid,.pibest{display:contents}
+.piacts,.pidesk,.pimoney,.bfdesk{display:none}
+.ripr{display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+ flex-wrap:wrap;margin-top:12px}
+.ripv{font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+/* the unit is its own slot and is never welded onto the figure: concatenated
+ it sets at 19px and the pair reads as one word */
+.ripv small{font-size:11.5px;font-weight:600;color:var(--muted)}
+.ripg{font-family:var(--label);font-size:10.5px;font-weight:700;letter-spacing:.04em;
+ padding:3px 8px;border-radius:var(--r-chip);background:var(--good-bg);color:var(--good-fg)}
+.ripg.dn{background:var(--risk-bg);color:var(--risk-fg)}
+.ripd{margin:6px 0 0;font-size:11.5px;color:var(--muted);line-height:1.45}
+.riacts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.riacts .act{flex:1 1 auto;justify-content:center}
+.rinone{flex:1 1 auto;align-self:center;font-size:11.5px;color:var(--muted);
+ line-height:1.4}
+@media(min-width:1024px){
+  /* .iwrap:not(:has(.iqfact)) is (0,2,0) and is what holds this screen at
+   560px. This is (1,2,0), the same shape the live-in placard's rule takes. */
+  #intake .iwrap:has(.pigrid){max-width:1120px;padding:28px 32px 48px}
+  #intake .iwrap:has(.pigrid) .iqbody{max-width:none;padding:0}
+  #intake .pihead{display:flex;align-items:flex-end;justify-content:space-between;
+ gap:28px;margin-bottom:2px}
+  #intake .pihl{display:block;flex:1;min-width:0}
+  /* .iwrap h2.iqh is (0,2,1) and sets a question's 42px; this is (1,2,1) */
+  #intake .pihead h2.iqh{font-size:40px;margin:0 0 10px}
+  #intake .pihead .iqhelp{margin:0}
+  #intake .piacts{display:flex;gap:10px;flex:0 0 auto;padding-bottom:6px}
+  /* the two actions are in the header here, so the foot that carries them on
+   a phone is hidden rather than drawn twice */
+  #intake .pifoot{display:none}
+  #intake .pigrid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px;
+ align-items:stretch}
+  /* the wrapper stretches, so the card inside it has to take the height or
+   the chip above it leaves the first card 32px short of the other two */
+  #intake .pibest{display:flex;flex-direction:column;grid-column:1}
+  /* inline-block stretches in a flex column, and a chip the width of the
+   card is a banner */
+  #intake .pibest .bestfit{align-self:flex-start}
+  #intake .bfdesk{display:inline-block}
+  /* equal heights come from the grid; the card says nothing about its own,
+   and the money block is pushed to the foot so the three line up */
+  #intake .pigrid .rankcard{margin-bottom:0;display:flex;flex-direction:column;
+ flex:1 1 auto}
+  #intake .pigrid .pimoney{display:block;margin-top:auto;padding-top:2px}
+  #intake .pigrid .pidesk{display:block}
+  #intake .pigrid .rankhead .ln b{font-size:19px;font-weight:800;letter-spacing:-.01em}
+  /* the lock takes the two columns beside the first card, so .plockcard's own
+   50%/50% centres it over those two and not over the page */
+  #intake .pigrid .plockwrap{grid-column:2 / span 2}
+  #intake .pigrid .plockwrap .plocked{display:grid;grid-template-columns:1fr 1fr;
+ gap:18px;align-items:stretch;height:100%;filter:blur(4px);opacity:.45}
+}
+
 /* ---- the review, two columns ----
  0.78 / 1.42: the card is the subject of the screen, so it gets the wider
  half. The rules-out card sits above the confirm button in the left column,
@@ -4870,6 +4933,10 @@ function paintPins(){
  b.setAttribute('aria-pressed',String(on));
  b.setAttribute('aria-label',pinLabel(b.dataset.pin,on));
  b.setAttribute('title',pinLabel(b.dataset.pin,on));
+ /* the investment placard's pin is a worded button rather than a circle, so
+  it has a label to keep in step. A toggle whose words never change is a
+  control that lies the second time you press it. */
+ const t=b.querySelector('.pint'); if(t)t.textContent=on?'On your home':'Add to home';
  });
  if(SEC==='home'&&typeof renderHome==='function')renderHome();
 }
@@ -13639,8 +13706,8 @@ function renderPlacardMap(areas){
  setTimeout(()=>{try{PMAP.invalidateSize();}catch(e){}},60);
  }catch(e){ if(card)card.style.display='none'; }
 }
-function placardFoot(){
- return '<div class="pfoot">'
+function placardFoot(cls){
+ return '<div class="pfoot'+(cls?' '+cls:'')+'">'
   +'<button class="ilink" data-restart="1">Edit answers</button>'
   +'<button class="ilink" data-goexplore="1">Explore map</button></div>'
   +'</div>';
@@ -13751,40 +13818,90 @@ function placardLive(){
   +placardFoot();
 }
 /* ---- investment ---- */
+/* ---- the investment placard, three columns on a desktop ----
+ This screen had no desktop layout at all. At 1280 it drew the 560px phone
+ column in the middle of the window with the lock card floating over the whole
+ page; the live-in placard got its layout rounds ago and this one was missed.
+
+ One set of markup, as everywhere else. Below 1024 .pihead, .pihl, .pigrid and
+ .pibest are display:contents and .piacts, .pidesk, .pimoney and .bfdesk are
+ display:none, so the phone renders exactly what it rendered before. */
+function placardHeadInvest(){
+ return '<div class="iqtop">'
+  +'<button class="iqnav" id="iBack" aria-label="Back">\u2039</button>'
+  +'<div class="iqspacer"></div>'
+  +'<span class="iqnav ghost"></span></div>'
+  +'<div class="iqbody"><div class="pihead"><div class="pihl">'
+  +'<div class="iqn">Investment</div>'
+  +'<h2 class="iqh">Where money grows'+(firstName()?', '+esc(firstName()):'')+'</h2>'
+  +'<p class="iqhelp">'+esc(summaryLine())+'</p></div>'
+  +'<div class="piacts">'
+  +'<button type="button" class="act ghost small" data-restart="1">Edit answers</button>'
+  +'<button type="button" class="act ghost small" data-goexplore="1">Open the map</button>'
+  +'</div></div>';
+}
 function placardInvest(){
  const ranked=AREAS.slice().sort((a,b)=>investScore(b)-investScore(a)).slice(0,3);
  const locked=!canSave();
+ /* the asking figure, what it has been doing, and whether the sub-registrar
+  publishes anything to check it against. A missing deed is STATED rather than
+  left out: one deeds line across three cards would read as "no gap" on the
+  other two, which is the opposite of what absence means. */
+ const money=a=>{
+ const g=growthOf(a), fp=frothPct(a), n=nearbyCount(a);
+ return '<div class="ripr"><span class="ripv">\u20b9'+a.ask.toLocaleString('en-IN')
+   +'<small> per sq ft asking</small></span>'
+   +'<span class="ripg'+(g<0?' dn':'')+'">'+(g>0?'+':'')+g+'% a year</span></div>'
+   +'<p class="ripd">'+(a.reg
+     ? 'Registered deeds \u20b9'+a.reg.toLocaleString('en-IN')+' \u00b7 asking '
+       +(fp>=0?'+'+fp+'% above':Math.abs(fp)+'% below')
+     : 'The sub-registrar does not publish a deeds figure for this area')+'</p>'
+   +'<div class="riacts">'
+   +'<button type="button" class="act ghost small" data-pin="'+esc(a.n)+'">'
+   +'<span class="pint">'+(isPinned(a.n)?'On your home':'Add to home')+'</span></button>'
+   +(n ? '<button type="button" class="act ghost small" data-nearsoc="'+esc(a.n)+'">See '
+       +n+' project'+(n===1?'':'s')+'</button>'
+     : '<span class="rinone">No researched projects here</span>')
+   +'</div>';
+ };
  const rankCard=(a,i)=>{
  const f=investFull(a);
  const pick=k=>{const p=f.parts.find(x=>x.k===k); return p?p.v10:0;};
- const liq=liquidityScore(a);
  const worry=(a.qts>=6.5&&!a.qtsThin)
    ? calloutCard('warn','Supply is the risk here',
-      'Knight Frank’s '+esc(a.kfZone)+' zone takes <strong>'+a.qts+' quarters</strong> to clear '
+      'Knight Frank\u2019s '+esc(a.kfZone)+' zone takes <strong>'+a.qts+' quarters</strong> to clear '
       +'its unsold stock, up from '+a.qtsPrev+' a year ago, on '+a.zoneUnsold.toLocaleString('en-IN')
       +' unsold homes. That is the exit you would be selling into.')
    : '';
  return '<div class="rankcard'+(i===0?' top':'')+'">'
    +'<button type="button" class="rankhead" data-openarea="'+esc(a.n)+'">'
    +'<span class="rnum">'+(i+1)+'</span>'
-   +'<span class="ln"><b>'+esc(a.n)+'</b><span>'+esc(a.z+' Bengaluru · '+a.cor)+'</span>'
+   +'<span class="ln"><b>'+esc(a.n)+'</b><span>'+esc(a.z+' Bengaluru \u00b7 '+a.cor)+'</span>'
    +'<span class="lrank">'+rankLabel(a,investScore)+'</span></span>'
    +scoreBadge(investScore(a))+'</button>'
    +'<div class="rbars">'
    +factorBar('Price growth',pick('growth'),10,pick('growth').toFixed(1))
    +factorBar('Rental return',pick('rent'),10,pick('rent').toFixed(1))
    +factorBar('Future pipeline',pick('pipe'),10,pick('pipe').toFixed(1))
-   +'</div>'+floodLine(a)+worry+'</div>';
+   +'<div class="pidesk">'
+   +factorBar('Liquidity',pick('liq'),10,pick('liq').toFixed(1))+'</div>'
+   +'</div>'+floodLine(a)+worry
+   +'<div class="pimoney">'+money(a)+'</div></div>';
  };
- const rows=locked
- ? '<div class="bestfit">Best fit</div>'+rankCard(ranked[0],0)
-   +lockWrap(ranked.slice(1).map(rankCard).join(''),ranked.length-1,ranked.length,'locations')
- : ranked.map(rankCard).join('');
- return placardHead()
+ /* the index is the rank. Passing .map's own index into the sliced array gave
+  the two locked cards 1 and 2 and handed the second one the .top outline as
+  well; blurred, nobody read either. */
+ const rest=ranked.slice(1).map((a,i)=>rankCard(a,i+1)).join('');
+ const rows='<div class="pigrid">'
+ +'<div class="pibest"><div class="bestfit'+(locked?'':' bfdesk')+'">Best fit</div>'
+ +rankCard(ranked[0],0)+'</div>'
+ +(locked?lockWrap(rest,ranked.length-1,ranked.length,'locations'):rest)
+ +'</div>';
+ return placardHeadInvest()
   +'<div class="resh"><h3>Ranked one to three</h3><small>of all '+AREAS.length+' researched areas</small></div>'
   +rows
   +modelCard('invest')
-  +placardFoot();
+  +placardFoot('pifoot');
 }
 function scrResults(){
  return INTAKE.purpose==='invest' ? placardInvest() : placardLive();
@@ -13920,6 +14037,12 @@ function wireIntake(){
  e.preventDefault(); e.stopPropagation(); raiseCeiling(b.dataset.raise);}));
  document.querySelectorAll('#iwrap [data-opensoc]').forEach(b=>b.addEventListener('click',()=>{
  closeIntake(); openProperty(b.dataset.opensoc);}));
+ /* the same action the area panel's own action bar carries, so there is one
+  way to get from an area to its projects and not two. */
+ document.querySelectorAll('#iwrap [data-nearsoc]').forEach(b=>b.addEventListener('click',()=>{
+ closeIntake(); goSection('listings');
+ const q=document.getElementById('fSearch');
+ if(q){q.value=b.dataset.nearsoc; q.dispatchEvent(new Event('input'));}}));
  /* the placard's lock. The answers are already saved, and the flag is what
  brings somebody back to this screen after the magic link reloads the page
  rather than dropping them on Home or, worse, at question one. */

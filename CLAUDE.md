@@ -1956,7 +1956,7 @@ left and "what moved" right; a section laid out in the 1fr of that split is
 what clipped "Sarjapur Road" to "S". Each section brings its own grid now and
 the wrap is a plain stack.
 
-### The pin is one control on six surfaces
+### The pin is one control on seven surfaces
 
 `pinBtn(name)` draws it, a single **capture-phase** listener on the document
 handles every one of them, and `paintPins()` repaints the circles in place
@@ -1965,8 +1965,17 @@ bubble: a pin sits inside a card that opens on click, and a bubbling handler
 would run after the card's own and open the panel anyway.
 
 It is on Explore's ranked rows, the market table, the map popovers, the
-detail panel's own heading, Home's five and Home's briefing. Areas only: a
-project and a locality are not what "Areas you added" holds.
+detail panel's own heading, Home's five, Home's briefing and the investment
+placard's three cards. Areas only: a project and a locality are not what
+"Areas you added" holds.
+
+**The seventh is a worded button rather than a circle**, because it sits in a
+card's action row beside "See N projects" and a bare circle there would be
+the only unlabelled control on the screen. It is still the same `data-pin`,
+the same capture listener and the same `paintPins()`: the only addition is
+that `paintPins()` writes `.pint`'s words as well as the aria-label, because
+a toggle whose words never change is a control that lies the second time you
+press it. There is no second builder and no second handler.
 
 **It is deliberately NOT behind `requireAccount()`**, which every other
 saving control is. The lock list is work that would be lost: a note, a score,
@@ -2461,6 +2470,66 @@ Hiding which five they are was the only thing the lock did that persuaded
 nobody: seeing the shape of the answer is what makes the ranked detail behind
 it worth signing in for, and the caption says exactly where the line is.
 `renderPlacardMap()` is always passed the full five.
+
+### The investment placard had no desktop layout at all
+
+The live-in placard got its grid rounds ago; this one was missed, and at 1280
+it drew the 560px phone column in the middle of the window with the lock card
+floating over the whole page. `.iwrap:not(:has(.iqfact))` at (0,2,0) is what
+holds it there, so the fix is the same shape the live-in placard already
+uses: `#intake .iwrap:has(.pigrid)` at (1,2,0).
+
+One set of markup, as everywhere else. Below 1024 `.pihead`, `.pihl`,
+`.pigrid` and `.pibest` are `display:contents` and `.piacts`, `.pidesk`,
+`.pimoney` and `.bfdesk` are `display:none`, so **the phone renders exactly
+what it rendered before**: measured 1,220px locked and 1,187px browsing at
+both 375 and 390, which is what it measured before the round.
+
+    header      spans the width: the kicker, "Where money grows" in
+                Instrument Serif at 40px, the profile sentence, and
+                Edit answers / Open the map pushed right. The foot that
+                carries those two on a phone is `display:none` here
+                rather than drawn twice, which is what the `pifoot`
+                class on `placardFoot(cls)` is for.
+    cards       1.15fr / 1fr / 1fr. The first is wider, keeps `.top`'s
+                --primary outline and carries BEST FIT.
+    locked      `.plockwrap` takes `grid-column:2 / span 2`, so
+                `.plockcard`'s own 50%/50% centres it over those two
+                columns and not over the page. blur(4px) at .45 there;
+                the phone keeps 3.5px at .5, because the phone did not
+                change.
+
+**Four things render only above 1024**, and that is the deliberate cost of
+"mobile is unchanged": the liquidity bar, the asking figure with its growth
+chip, the deeds line and the two buttons. They are in the markup at every
+width and hidden by one media query, so there is one renderer and no width
+test in script.
+
+**A missing deed is stated, not left out.** Two of the current top three have
+no registered deeds, and one deeds line across three cards would read as "no
+gap here" on the other two, which is the opposite of what absence means. The
+same goes for the project button: where `nearbyCount()` is 0 the card says
+"No researched projects here" rather than offering "See 0 projects".
+
+**The index is the rank, and passing `.map`'s own index was a real bug.**
+`ranked.slice(1).map(rankCard)` gave the two locked cards the numbers 1 and 2
+and handed the second one the `.top` outline as well. Blurred at half opacity
+nobody ever read either, which is the argument for reading the markup of a
+locked surface rather than looking at it.
+
+**Equal heights come from the grid.** `.pigrid` is `align-items:stretch`,
+`.pibest` is a flex column so the card inside it takes the height the chip
+above it would otherwise cost, and `.pimoney` takes `margin-top:auto` so the
+three money blocks land on one line whatever sits above them. No card states
+its own height.
+
+Measured at 1280x800: content bottom 751.56, no scroll, in both states. At
+1024 it is 844 against 800, which scrolls by 44px; the live-in placard at the
+same width is 1,280. **The back arrow is clipped at exactly 1024 on both
+placards** — `.iqtop .iqnav{left:-58px}` against the wrap's 32px padding puts
+it at -26 once the wrap fills the window. That is pre-existing and shared, and
+`left:-24px` on both would fix it; it is written down rather than changed,
+because changing it moves a screen this round did not measure.
 
 ### The greeting, and the one rule the sub-line has to keep
 
