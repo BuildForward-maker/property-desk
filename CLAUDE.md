@@ -66,6 +66,24 @@ nothing about which branches exist, and it was read here as "nothing was
 pushed" when in fact the branch had been pushed two minutes earlier. If you
 cannot see the remote, say you cannot see it.
 
+### Nothing but the app's own files is ever committed
+
+**Baselines and scratch copies go in the scratchpad directory, never in the
+repo root.** Comparing a round against `git show HEAD:index.html` means
+writing that copy somewhere and serving it beside the working file, and the
+obvious place is the easiest one to leave behind. The repo root is not that
+place: this repo is served by GitHub Pages, so a stray `head-baseline.html`
+is a second, stale copy of the whole app on the public site, one URL away.
+
+Write it to the session's scratchpad, serve the scratchpad, and there is
+nothing to remember to delete. `.gitignore` carries `head-baseline.html` and
+`*-baseline.html` as the backstop, which is a net and not a licence: the rule
+is that the file never goes there at all.
+
+The same holds for anything else a round produces for itself — measurement
+scripts, digest scripts, screenshots, notes. `index.html`, `data/`, `tools/`,
+`CLAUDE.md`, `SETUP.md` and `README` are what this repo holds.
+
 ## Hard rules
 
 These are not preferences. Breaking any of them breaks how the tool is used and
@@ -1002,8 +1020,10 @@ of Python and would have caught all four.
 `note` kept the third argument it always had and `unit` was added fourth, so
 no call site shifted. **Nothing is ever concatenated into the value**: a unit
 welded onto the figure sets at 23px and reads as one string, which is how
-"Not availableThe sub-registrar does not publish a figure for this area"
-happened. Equal heights come from the grid (`align-items:stretch` plus
+"Not available" ran straight into the note beneath it and shipped as one
+sentence. (That note is `NODEEDS` now, so the string in the file no longer
+reads as it did when the bug was found; the lesson is the slot, not the
+words.) Equal heights come from the grid (`align-items:stretch` plus
 `height:100%` on the tile), never a min-height.
 
 ### Market's dashboard tile was called .mtile too
@@ -2170,12 +2190,25 @@ the only size we hold rent data for". Never relabel a 2BHK number as if it
 covered every size. Listings has no size filter and never did; the dataset is
 2BHK-based, which is a data limit to state, not a filter to remove.
 
-**An empty state says what is missing and why, and never implies fault.** The
-sub-registrar publishing no figure for an area is a fact about the record, not
-about the area, the seller or the buyer. "not published / none published here"
-said the same thing twice and read as an accusation; it is now "Not available"
-over "The sub-registrar does not publish a figure for this area". The same goes
-for "not quoted" on a project. Where the gap is the tool's, the copy says so:
+**An empty state says what is missing and why, and never implies fault.** A
+missing registered figure is a fact about the record, not about the area, the
+seller or the buyer. "not published / none published here" said the same thing
+twice and read as an accusation, and naming the sub-registrar as the party
+that "does not publish" only moved the accusation one office along. **Do not
+tell a reader that somebody has failed to publish something. Say it is not
+available publicly**, which is the part they can act on. The tile is "Not
+available" over `NODEEDS`, one string at the top of the script and the only
+copy the two call sites — the area panel's Registered deeds tile and the
+investment placard's money block — are allowed to read. The same goes for
+"not quoted" on a project.
+
+**Seven other places still make the older claim** and are listed here rather
+than changed in passing, because four of them sit on Market's one-screen
+budget: the market table's foot ("a figure nobody publishes"), the froth
+hero's value ("No deeds published") and its two thin-sample states, the
+corroboration note on the Prices tab, and "No rate published for this
+project" / "No letting figure published" on a society. A round that moves any
+of them has to re-measure Market. Where the gap is the tool's, the copy says so:
 the voice screen's no-match state names the three patterns the matcher catches
 rather than telling somebody that nothing they said counted.
 

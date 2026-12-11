@@ -9031,6 +9031,11 @@ function pipeTopShown(a){
 const mid=a=>a.ask;                       /* headline asking rate */
 const trueMid=a=>a.reg? (a.reg*0.55+a.ask*0.45) : a.ask*0.86;  /* blended toward registered reality */
 const frothPct=a=>a.reg? Math.round((a.ask/a.reg-1)*100) : null;
+/* One string, two call sites: the area panel's Registered deeds tile and the
+ investment placard's money block. It does not say the sub-registrar fails to
+ publish anything — what a reader can act on is that the figure is not there
+ to be had, and the record's own habits are not their business. */
+const NODEEDS='No deeds figure is available publicly for this area';
 /* ---- the cost basis, on a quality ladder ----
  Not two footings: one rule that prefers the better source where it exists,
  the same shape as dataTier. Knight Frank track transactions, so where they
@@ -10179,12 +10184,11 @@ function areaPanelTabs(a){
       'Portal range ₹'+a.lo.toLocaleString('en-IN')+'–'+a.hi.toLocaleString('en-IN'),
       'per sq ft')
    /* "not published / none published here" said the same thing twice and read
-    as an accusation. The sub-registrar publishing nothing for an area is a
-    fact about the record, not about the area or anybody in it. */
+    as an accusation. It is NODEEDS now, which says the figure is not available
+    publicly rather than naming an office that failed to publish it. */
    +metricTile('Registered deeds'+infoDot('registered-deeds'),
  a.reg?'₹'+a.reg.toLocaleString('en-IN'):'Not available',
- gap!==null?('Asking sits '+gap+'% above')
-   :'No sub-registrar figure published here',
+ gap!==null?('Asking sits '+gap+'% above'):NODEEDS,
  a.reg?'per sq ft':'')
    +metricTile('Price growth', growthOf(a)+'%',
  kfVerified(a)?'Knight Frank H1 2026 · was '+a.growth25+'%':'Portal-derived',
@@ -13843,10 +13847,10 @@ function placardHeadInvest(){
 function placardInvest(){
  const ranked=AREAS.slice().sort((a,b)=>investScore(b)-investScore(a)).slice(0,3);
  const locked=!canSave();
- /* the asking figure, what it has been doing, and whether the sub-registrar
-  publishes anything to check it against. A missing deed is STATED rather than
-  left out: one deeds line across three cards would read as "no gap" on the
-  other two, which is the opposite of what absence means. */
+ /* the asking figure, what it has been doing, and whether there is a deeds
+  figure to check it against. A missing deed is STATED rather than left out:
+  one deeds line across three cards would read as "no gap" on the other two,
+  which is the opposite of what absence means. */
  const money=a=>{
  const g=growthOf(a), fp=frothPct(a), n=nearbyCount(a);
  return '<div class="ripr"><span class="ripv">\u20b9'+a.ask.toLocaleString('en-IN')
@@ -13855,7 +13859,7 @@ function placardInvest(){
    +'<p class="ripd">'+(a.reg
      ? 'Registered deeds \u20b9'+a.reg.toLocaleString('en-IN')+' \u00b7 asking '
        +(fp>=0?'+'+fp+'% above':Math.abs(fp)+'% below')
-     : 'The sub-registrar does not publish a deeds figure for this area')+'</p>'
+     : NODEEDS)+'</p>'
    +'<div class="riacts">'
    +'<button type="button" class="act ghost small" data-pin="'+esc(a.n)+'">'
    +'<span class="pint">'+(isPinned(a.n)?'On your home':'Add to home')+'</span></button>'
